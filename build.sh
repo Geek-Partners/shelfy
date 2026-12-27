@@ -5,8 +5,9 @@
 set -e
 cd "${0:A:h}"
 APP=build/Shelfy.app
-rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS"
+rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 swiftc -O -swift-version 5 -target "$(uname -m)-apple-macosx14.0" Sources/*.swift -o "$APP/Contents/MacOS/Shelfy"
 cp Info.plist "$APP/Contents/Info.plist"
+cp Icon.icns "$APP/Contents/Resources/Icon.icns"
 if [ -f sign-local.sh ]; then zsh sign-local.sh "$APP"; else codesign --force --sign - --options runtime "$APP"; fi
 codesign --verify --strict "$APP" && echo "built $APP"

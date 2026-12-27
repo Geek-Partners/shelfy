@@ -1,4 +1,6 @@
-# Shelfy
+<p align="center"><img src="docs/icon.png" alt="The Shelfy icon" width="128"></p>
+
+<h1 align="center">Shelfy</h1>
 
 **A small shelf for files, in the Mac's menu bar.** Drag files onto it, go where you need them, and drag them out again.
 
